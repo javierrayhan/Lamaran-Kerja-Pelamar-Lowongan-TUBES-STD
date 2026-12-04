@@ -1,6 +1,6 @@
 #include "menu.h"
 
-void menuUtama(ListPelamar &L_Pelamar) {
+void menuUtama(ListPelamar &L_Pelamar, ListLowongan &L_Lowongan) {
     int pilihan = -1;
 
     while (pilihan != 0) {
@@ -12,10 +12,9 @@ void menuUtama(ListPelamar &L_Pelamar) {
         cout << "3. Transaksi Pengajuan Lamaran  " << endl;
         cout << "4. Penilaian & Ranking BST      " << endl;
         cout << "5. Laporan & Analitik Sistem    " << endl;
-        cout << "6. Load Data Dummy              " << endl;
         cout << "0. Keluar" << endl;
         cout << "----------------------------------------------" << endl;
-        cout << "Pilih menu [0-6]: ";
+        cout << "Pilih menu [0-5]: ";
         cin >> pilihan;
 
         switch (pilihan) {
@@ -23,6 +22,7 @@ void menuUtama(ListPelamar &L_Pelamar) {
                 menuPelamar(L_Pelamar);
                 break;
             case 2:
+                menuLowongan(L_Lowongan);
                 break;
             case 3:
                 break;
@@ -161,6 +161,111 @@ void menuPelamar(ListPelamar &L_Pelamar) {
                 insertLastPelamar(L_Pelamar, alokasiPelamar(data));
 
                 cout << "4 data dummy pelamar berhasil dimuat!" << endl;
+                break;
+
+            case 0:
+                break;
+
+            default:
+                cout << "Pilihan tidak valid, coba lagi." << endl;
+                break;
+        }
+    }
+}
+
+void menuLowongan(ListLowongan &L_Lowongan) {
+    int pilihan = -1;
+    infotypeLowongan data;
+    adrLowongan Low;
+    string kode;
+
+    while (pilihan != 0) {
+        cout << "\n----------------------------------------------" << endl;
+        cout << "                KELOLA LOWONGAN               " << endl;
+        cout << "----------------------------------------------" << endl;
+        cout << "1. Tambah Lowongan (Insert Last)   " << endl;
+        cout << "2. Tampilkan Semua Data Lowongan   " << endl;
+        cout << "3. Cari Lowongan (by Kode)         " << endl;
+        cout << "4. Hitung Total Lowongan           " << endl;
+        cout << "5. Hapus Lowongan (by Kode)        " << endl;
+        cout << "6. Load Dummy Data Lowongan        " << endl;
+        cout << "0. Kembali ke Menu Utama           " << endl;
+        cout << "----------------------------------------------" << endl;
+        cout << "Pilih opsi [0-6]: ";
+        cin >> pilihan;
+
+        switch (pilihan) {
+            case 1:
+                cout << "Kode Lowongan (cth: LOW01) : ";
+                cin >> data.kodeLowongan;
+
+                if (findLowongan(L_Lowongan, data.kodeLowongan) != nullptr) {
+                    cout << "Kode Lowongan sudah terdaftar!" << endl;
+                } else {
+                    cout << "Posisi (tanpa spasi)       : ";
+                    cin >> data.posisi;
+                    cout << "Perusahaan (tanpa spasi)   : ";
+                    cin >> data.perusahaan;
+                    cout << "Kuota Penerimaan           : ";
+                    cin >> data.kuota;
+                    cout << "Minimal Pengalaman (tahun) : ";
+                    cin >> data.minPengalaman;
+
+                    Low = allocateLowongan(data);
+                    insertLastLowongan(L_Lowongan, Low);
+                    cout << "Lowongan berhasil ditambah di akhir." << endl;
+                }
+                break;
+
+            case 2:
+                showAllLowongan(L_Lowongan);
+                break;
+
+            case 3:
+                cout << "Masukkan Kode Lowongan yang dicari: ";
+                cin >> kode;
+                Low = findLowongan(L_Lowongan, kode);
+
+                if (Low != nullptr) {
+                    showDetailLowongan(Low);
+                } else {
+                    cout << "Lowongan tidak ditemukan." << endl;
+                }
+                break;
+
+            case 4:
+                cout << "Total lowongan tersedia: " << countLowongan(L_Lowongan) << " posisi." << endl;
+                break;
+
+            case 5:
+                cout << "Masukkan Kode Lowongan yang dihapus: ";
+                cin >> kode;
+
+                deleteLowonganByKode(L_Lowongan, kode);
+                break;
+            case 6:
+                data.kodeLowongan = "LOW01";
+                data.posisi = "Backend_Engineer";
+                data.perusahaan = "GoTo";
+                data.kuota = 2;
+                data.minPengalaman = 2;
+                insertLastLowongan(L_Lowongan, allocateLowongan(data));
+
+                data.kodeLowongan = "LOW02";
+                data.posisi = "UI_UX_Designer";
+                data.perusahaan = "Traveloka";
+                data.kuota = 1;
+                data.minPengalaman = 1;
+                insertLastLowongan(L_Lowongan, allocateLowongan(data));
+
+                data.kodeLowongan = "LOW03";
+                data.posisi = "Junior_QA";
+                data.perusahaan = "Shopee";
+                data.kuota = 3;
+                data.minPengalaman = 0;
+                insertLastLowongan(L_Lowongan, allocateLowongan(data));
+
+                cout << "3 data dummy lowongan berhasil dimuat!" << endl;
                 break;
 
             case 0:

@@ -3,8 +3,11 @@
 using namespace std;
 
 int main(){
-    ListPelamar L_pelamar;
-    createListPelamar(L_pelamar);
+    ListPelamar L_Pelamar;
+    createListPelamar(L_Pelamar);
 
-    menuUtama(L_pelamar);
+    ListLowongan L_Lowongan;
+    createListLowongan(L_Lowongan);
+
+    menuUtama(L_Pelamar, L_Lowongan);
 }
