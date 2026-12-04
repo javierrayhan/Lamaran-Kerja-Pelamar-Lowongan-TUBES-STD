@@ -28,9 +28,9 @@ adrLowongan allocateLowongan(infotypeLowongan x) {
     return P;
 }
 
-void dealokasiLowongan(adrLowongan &P) {
+void deallocateLowongan(adrLowongan &P) {
     // I.S. : P adalah alamat node lowongan yang valid (tidak nullptr).
-    // F.S. : Memori yang ditempati node P didealokasi (delete P) dan P di-set ke nullptr.
+    // F.S. : Memori yang ditempati node P dideallocate (delete P) dan P di-set ke nullptr.
 
     delete P;
     P = nullptr;
@@ -48,12 +48,12 @@ adrLowongan findLowongan(ListLowongan L, string kode) {
 }
 
 void insertFirstLowongan(ListLowongan &L, adrLowongan P) {
-    // I.S. : List L terdefinisi (mungkin kosong), P sudah dialokasi dan kodeLowongan belum ada di L.
+    // I.S. : List L terdefinisi (mungkin kosong), P sudah diallocate dan kodeLowongan belum ada di L.
     // F.S. : P ditambahkan sebagai elemen pertama pada L (L.first = P); jika kode duplikat, pesan error ditampilkan dan insert dibatalkan.
 
     if (findLowongan(L, P->info.kodeLowongan) != nullptr) {
         cout << "Kode lowongan " << P->info.kodeLowongan << " sudah terdaftar" << endl;
-        dealokasiLowongan(P);
+        deallocateLowongan(P);
         return;
     }
     if (isEmptyLowongan(L)) {
@@ -67,12 +67,12 @@ void insertFirstLowongan(ListLowongan &L, adrLowongan P) {
 }
 
 void insertLastLowongan(ListLowongan &L, adrLowongan P) {
-    // I.S. : List L terdefinisi (mungkin kosong), P sudah dialokasi dan kodeLowongan belum ada di L.
+    // I.S. : List L terdefinisi (mungkin kosong), P sudah diallocate dan kodeLowongan belum ada di L.
     // F.S. : P ditambahkan sebagai elemen terakhir pada L (L.last = P); jika kode duplikat, pesan error ditampilkan dan insert dibatalkan.
 
     if (findLowongan(L, P->info.kodeLowongan) != nullptr) {
         cout << "Kode lowongan " << P->info.kodeLowongan << " sudah terdaftar" << endl;
-        dealokasiLowongan(P);
+        deallocateLowongan(P);
         return;
     }
     if (isEmptyLowongan(L)) {
@@ -136,7 +136,7 @@ void deleteAfterLowongan(ListLowongan &L, adrLowongan Prec, adrLowongan &P) {
 
 void deleteLowonganByKode(ListLowongan &L, string kode) {
     // I.S. : List L terdefinisi (mungkin kosong) dan kode lowongan target terdefinisi.
-    // F.S. : Jika lowongan dengan kode tersebut ditemukan, node dilepas dari list L dan didealokasi.
+    // F.S. : Jika lowongan dengan kode tersebut ditemukan, node dilepas dari list L dan dideallocate.
 
     adrLowongan target = findLowongan(L, kode);
     adrLowongan hapus = nullptr;
@@ -153,7 +153,7 @@ void deleteLowonganByKode(ListLowongan &L, string kode) {
         } else {
             deleteAfterLowongan(L, target->prev, hapus);
         }
-        dealokasiLowongan(hapus);
+        deallocateLowongan(hapus);
         cout << "Lowongan " << kode << " berhasil dihapus." << endl;
     }
 }

@@ -36,17 +36,17 @@ bool isEmptyPelamar(ListPelamar L);
 
 // I.S. : Data pelamar (idPelamar, nama, pendidikanTerakhir, pengalamanTahun) terdefinisi.
 // F.S. : Mengembalikan alamat elemen baru P dengan P->info = data, P->next = nullptr, P->prev = nullptr.
-adrPelamar alokasiPelamar(infotypePelamar data);
+adrPelamar allocatePelamar(infotypePelamar data);
 
 // I.S. : P adalah alamat elemen pelamar yang valid (tidak nullptr).
-// F.S. : Memori yang ditempati node P didealokasi (delete P) dan P di-set ke nullptr.
-void dealokasiPelamar(adrPelamar &P);
+// F.S. : Memori yang ditempati node P dideallocate (delete P) dan P di-set ke nullptr.
+void deallocatePelamar(adrPelamar &P);
 
-// I.S. : List L terdefinisi (mungkin kosong), P sudah dialokasi.
+// I.S. : List L terdefinisi (mungkin kosong), P sudah diallocate.
 // F.S. : P ditambahkan sebagai elemen pertama pada list L (L.first = P).
 void insertFirstPelamar(ListPelamar &L, adrPelamar P);
 
-// I.S. : List L terdefinisi (mungkin kosong), P sudah dialokasi dan idPelamar belum ada di L.
+// I.S. : List L terdefinisi (mungkin kosong), P sudah diallocate dan idPelamar belum ada di L.
 // F.S. : P ditambahkan sebagai elemen terakhir pada list L (L.last = P); jika idPelamar duplikat, proses insert dibatalkan.
 void insertLastPelamar(ListPelamar &L, adrPelamar P);
 

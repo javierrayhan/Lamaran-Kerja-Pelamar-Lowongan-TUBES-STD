@@ -37,13 +37,13 @@ void createListLamaran(ListLamaran &L);
 bool isEmptyLamaran(ListLamaran L);
 // I.S. : List L terdefinisi (bisa kosong).
 // F.S. : Mengembalikan true jika L kosong (L.first == nullptr), dan false jika tidak.
-adrLamaran alokasiLamaran(adrPelamar P, adrLowongan Low);
+adrLamaran allocateLamaran(adrPelamar P, adrLowongan Low);
 
 // I.S. : R adalah alamat node lamaran yang valid (tidak nullptr).
-// F.S. : Memori yang ditempati node R didealokasi (delete R) dan R di-set ke nullptr.
-void dealokasiLamaran(adrLamaran &R);
+// F.S. : Memori yang ditempati node R dideallocate (delete R) dan R di-set ke nullptr.
+void deallocateLamaran(adrLamaran &R);
 
-// I.S. : List L terdefinisi (mungkin kosong), R sudah dialokasi.
+// I.S. : List L terdefinisi (mungkin kosong), R sudah diallocate.
 // F.S. : R ditambahkan sebagai elemen terakhir pada list L (L.last = R).
 void insertLastLamaran(ListLamaran &L, adrLamaran R);
 
@@ -52,7 +52,7 @@ void insertLastLamaran(ListLamaran &L, adrLamaran R);
 adrLamaran findLamaran(ListLamaran L_Rel, string idPel, string kodeLow);
 
 // I.S. : L_Rel dan BST terdefinisi; R adalah node valid di L_Rel.
-// F.S. : R dihapus dari BST (jika ada), dilepas dari L_Rel, lalu didealokasi.
+// F.S. : R dihapus dari BST (jika ada), dilepas dari L_Rel, lalu dideallocate.
 void hapusNodeLamaran(ListLamaran &L_Rel, adrBST &root, adrLamaran R);
 
 // I.S. : P dan Low valid (tidak nullptr); belum ada relasi antara P dan Low di L_Rel.
@@ -71,7 +71,6 @@ void showLowonganByPelamar(ListLamaran L_Rel, string idPel);
 // I.S. : L_Rel dan BST terdefinisi; pasangan (idPel, kodeLow) terdefinisi.
 // F.S. : Node relasi yang sesuai dihapus dari L_Rel, dan jika sudah memiliki skor di BST, node tersebut juga dihapus dari BST.
 void deleteLamaran(ListLamaran &L_Rel, adrBST &root, string idPel, string kodeLow);
-
 
 // I.S. : List L_Low dan L_Rel terdefinisi.
 // F.S. : Jumlah node di L_Rel dihitung untuk setiap lowongan di L_Low, lalu lowongan dengan jumlah pelamar terbanyak ditampilkan.
@@ -99,6 +98,6 @@ void showPelamarBelumDiterima(ListPelamar L_Pel, ListLamaran L_Rel);
 
 // I.S. : Pointer P valid dan List L_Low terdefinisi.
 // F.S. : Menampilkan lowongan di L_Low dengan kuota > 0 dan minPengalaman <= P->info.pengalamanTahun.
-
+adrLamaran cekSyaratPengalaman(ListLamaran P, ListLowongan Low);
 
 #endif

@@ -16,7 +16,7 @@ bool isEmptyLamaran(ListLamaran L){
     return L.first == nullptr && L.last == nullptr;
 }
 
-adrLamaran alokasiLamaran(adrPelamar P, adrLowongan Low){
+adrLamaran allocateLamaran(adrPelamar P, adrLowongan Low){
     // I.S. : P dan Low terdefinisi (tidak nullptr).
     // F.S. : Mengembalikan alamat node lamaran baru dengan parent = P, child = Low, status = 'Pending', tahap = 'Administrasi', skorSeleksi = -1, next = prev = nullptr.
 
@@ -31,16 +31,16 @@ adrLamaran alokasiLamaran(adrPelamar P, adrLowongan Low){
     return R;
 }
 
-void dealokasiLamaran(adrLamaran &R){
+void deallocateLamaran(adrLamaran &R){
     // I.S. : R adalah alamat node lamaran yang valid (tidak nullptr).
-    // F.S. : Memori yang ditempati node R didealokasi (delete R) dan R di-set ke nullptr.
+    // F.S. : Memori yang ditempati node R dideallocate (delete R) dan R di-set ke nullptr.
 
     delete R;
     R = nullptr;
 }
 
 void insertLastLamaran(ListLamaran &L, adrLamaran R){
-    // I.S. : List L terdefinisi (mungkin kosong), R sudah dialokasi.
+    // I.S. : List L terdefinisi (mungkin kosong), R sudah diallocate.
     // F.S. : R ditambahkan sebagai elemen terakhir pada list L (L.last = R).
 
     if (isEmptyLamaran(L)){
@@ -68,14 +68,14 @@ adrLamaran findLamaran(ListLamaran L_Rel, string idPel, string kodeLow){
 
 void hapusNodeLamaran(ListLamaran &L_Rel, adrBST &root, adrLamaran R){
     // I.S. : L_Rel dan BST terdefinisi; R adalah node valid di L_Rel.
-    // F.S. : R dihapus dari BST (jika ada), dilepas dari L_Rel, lalu didealokasi.
+    // F.S. : R dihapus dari BST (jika ada), dilepas dari L_Rel, lalu dideallocate.
 
     deleteBST(root, R); // harus sebelum node dibebaskan (key masih dibutuhkan)
     if (R->prev != nullptr) R->prev->next = R->next; else L_Rel.first = R->next;
     if (R->next != nullptr) R->next->prev = R->prev; else L_Rel.last = R->prev;
     R->next = nullptr;
     R->prev = nullptr;
-    dealokasiLamaran(R);
+    deallocateLamaran(R);
 }
 
 
@@ -93,7 +93,7 @@ void ajukanLamaran(ListLamaran &L_Rel, adrPelamar P, adrLowongan Low){
         return;
     }
 
-    adrLamaran R = alokasiLamaran(P, Low);
+    adrLamaran R = allocateLamaran(P, Low);
     if (!cekSyaratPengalaman(P, Low)){
         R->info.status = "Ditolak";
         R->info.tahap = "-";

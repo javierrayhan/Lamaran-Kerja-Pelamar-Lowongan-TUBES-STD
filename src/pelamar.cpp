@@ -15,7 +15,7 @@ bool isEmptyPelamar(ListPelamar L){
     return L.first == nullptr && L.last == nullptr;
 }
 
-adrPelamar alokasiPelamar(infotypePelamar data){
+adrPelamar allocatePelamar(infotypePelamar data){
     // I.S. : Data pelamar (idPelamar, nama, pendidikanTerakhir, pengalamanTahun) terdefinisi.
     // F.S. : Mengembalikan alamat elemen baru P dengan P->info = data, P->next = nullptr, P->prev = nullptr.
 
@@ -27,16 +27,16 @@ adrPelamar alokasiPelamar(infotypePelamar data){
     return P;
 }
 
-void dealokasiPelamar(adrPelamar &P){
+void deallocatePelamar(adrPelamar &P){
     // I.S. : P adalah alamat elemen pelamar yang valid (tidak nullptr).
-    // F.S. : Memori yang ditempati node P didealokasi (delete P) dan P di-set ke nullptr.
+    // F.S. : Memori yang ditempati node P dideallocate (delete P) dan P di-set ke nullptr.
 
     delete P;
     P = nullptr;
 }
 
 void insertFirstPelamar(ListPelamar &L, adrPelamar P){
-    // I.S. : List L terdefinisi (mungkin kosong), P sudah dialokasi.
+    // I.S. : List L terdefinisi (mungkin kosong), P sudah diallocate.
     // F.S. : P ditambahkan sebagai elemen pertama pada list L (L.first = P).
 
     if (L.first == nullptr) {
@@ -50,13 +50,13 @@ void insertFirstPelamar(ListPelamar &L, adrPelamar P){
 }
 
 void insertLastPelamar(ListPelamar &L, adrPelamar P){
-    // I.S. : List L terdefinisi (mungkin kosong), P sudah dialokasi dan idPelamar belum ada di L.
+    // I.S. : List L terdefinisi (mungkin kosong), P sudah diallocate dan idPelamar belum ada di L.
     // F.S. : P ditambahkan sebagai elemen terakhir pada list L (L.last = P); jika idPelamar duplikat, proses insert dibatalkan.
 
     adrPelamar temp = findPelamar(L, P->info.idPelamar);
     if (temp != nullptr){
         cout << "ID Pelamar " << P->info.idPelamar << " sudah terdaftar!" << endl;
-        dealokasiPelamar(P);
+        deallocatePelamar(P);
         return;
     }
 
@@ -94,7 +94,7 @@ adrPelamar findPelamar(ListPelamar L, string idPelamar){
 
 void deletePelamarById(ListPelamar &L, string idPelamar){
     // I.S. : List L terdefinisi (mungkin kosong) dan id pelamar yang akan dihapus terdefinisi.
-    // F.S. : Jika pelamar dengan id tersebut ditemukan, elemen dilepas dari list L dan didealokasi;
+    // F.S. : Jika pelamar dengan id tersebut ditemukan, elemen dilepas dari list L dan dideallocate;
     //        jika tidak ditemukan, list L tetap dan pesan tidak ditemukan ditampilkan.
 
     adrPelamar target = findPelamar(L, idPelamar);
@@ -110,7 +110,7 @@ void deletePelamarById(ListPelamar &L, string idPelamar){
         } else {
             deleteAfterPelamar(L, target->prev, hapus);
         }
-        dealokasiPelamar(hapus);
+        deallocatePelamar(hapus);
         cout << "Pelamar berhasil dihapus." << endl;
     }
 }

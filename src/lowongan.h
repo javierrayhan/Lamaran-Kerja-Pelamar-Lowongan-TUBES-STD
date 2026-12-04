@@ -39,14 +39,14 @@ bool isEmptyLowongan(ListLowongan L);
 adrLowongan allocateLowongan(infotypeLowongan data);
 
 // I.S. : P adalah alamat node lowongan yang valid (tidak nullptr).
-// F.S. : Memori yang ditempati node P didealokasi (delete P) dan P di-set ke nullptr.
-void dealokasiLowongan(adrLowongan &P);
+// F.S. : Memori yang ditempati node P dideallocate (delete P) dan P di-set ke nullptr.
+void deallocateLowongan(adrLowongan &P);
 
-// I.S. : List L terdefinisi (mungkin kosong), P sudah dialokasi dan kodeLowongan belum ada di L.
+// I.S. : List L terdefinisi (mungkin kosong), P sudah diallocate dan kodeLowongan belum ada di L.
 // F.S. : P ditambahkan sebagai elemen pertama pada L (L.first = P); jika kode duplikat, pesan error ditampilkan dan insert dibatalkan.
 void insertFirstLowongan(ListLowongan &L, adrLowongan P);
 
-// I.S. : List L terdefinisi (mungkin kosong), P sudah dialokasi dan kodeLowongan belum ada di L.
+// I.S. : List L terdefinisi (mungkin kosong), P sudah diallocate dan kodeLowongan belum ada di L.
 // F.S. : P ditambahkan sebagai elemen terakhir pada L (L.last = P); jika kode duplikat, pesan error ditampilkan dan insert dibatalkan.
 void insertLastLowongan(ListLowongan &L, adrLowongan P);
 
@@ -67,7 +67,7 @@ void deleteLastLowongan(ListLowongan &L, adrLowongan &P);
 void deleteAfterLowongan(ListLowongan &L, adrLowongan Prec, adrLowongan &P);
 
 // I.S. : List L terdefinisi (mungkin kosong) dan kode lowongan target terdefinisi.
-// F.S. : Jika lowongan dengan kode tersebut ditemukan, node dilepas dari list L dan didealokasi.
+// F.S. : Jika lowongan dengan kode tersebut ditemukan, node dilepas dari list L dan dideallocate.
 void deleteLowonganByKode(ListLowongan &L, string kode);
 
 // I.S. : List L, L_Rel, dan BST terdefinisi; kode lowongan target terdefinisi.

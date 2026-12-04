@@ -77,7 +77,7 @@ void menuPelamar(ListPelamar &L_Pelamar) {
                     cout << "Pengalaman (tahun)      : ";
                     cin >> data.pengalamanTahun;
 
-                    P = alokasiPelamar(data);
+                    P = allocatePelamar(data);
                     insertFirstPelamar(L_Pelamar, P);
                     
                     cout << "Pelamar berhasil ditambah di awal." << endl;
@@ -98,7 +98,7 @@ void menuPelamar(ListPelamar &L_Pelamar) {
                     cout << "Pengalaman (tahun)      : ";
                     cin >> data.pengalamanTahun;
 
-                    P = alokasiPelamar(data);
+                    P = allocatePelamar(data);
                     insertLastPelamar(L_Pelamar, P);
                     cout << "Pelamar berhasil ditambah di akhir." << endl;
                 }
@@ -140,25 +140,25 @@ void menuPelamar(ListPelamar &L_Pelamar) {
                 data.nama = "Budi_Santoso";
                 data.pendidikanTerakhir = "S1";
                 data.pengalamanTahun = 3;
-                insertLastPelamar(L_Pelamar, alokasiPelamar(data));
+                insertLastPelamar(L_Pelamar, allocatePelamar(data));
 
                 data.idPelamar = "PLM02";
                 data.nama = "Sari_Rahmawati";
                 data.pendidikanTerakhir = "S1";
                 data.pengalamanTahun = 1;
-                insertLastPelamar(L_Pelamar, alokasiPelamar(data));
+                insertLastPelamar(L_Pelamar, allocatePelamar(data));
 
                 data.idPelamar = "PLM03";
                 data.nama = "Andi_Pratama";
                 data.pendidikanTerakhir = "D3";
                 data.pengalamanTahun = 0;
-                insertLastPelamar(L_Pelamar, alokasiPelamar(data));
+                insertLastPelamar(L_Pelamar, allocatePelamar(data));
 
                 data.idPelamar = "PLM04";
                 data.nama = "Dina_Amelia";
                 data.pendidikanTerakhir = "S2";
                 data.pengalamanTahun = 4;
-                insertLastPelamar(L_Pelamar, alokasiPelamar(data));
+                insertLastPelamar(L_Pelamar, allocatePelamar(data));
 
                 cout << "4 data dummy pelamar berhasil dimuat!" << endl;
                 break;
