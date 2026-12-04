@@ -54,9 +54,9 @@ void insertLastPelamar(ListPelamar &L, adrPelamar P);
 // F.S. : Mengembalikan alamat elemen pelamar dengan info.idPelamar == idPelamar, atau nullptr jika tidak ditemukan.
 adrPelamar findPelamar(ListPelamar L, string idPelamar);
 
-// I.S :
-// F.S :
-void deletePelamarById(ListPelamar &L);
+// I.S. : List L terdefinisi (mungkin kosong) dan idPelamar yang dicari terdefinisi.
+// F.S. : Mengembalikan alamat elemen pelamar dengan info.idPelamar == idPelamar, atau nullptr jika tidak ditemukan.
+void deletePelamarById(ListPelamar &L, string idPelamar);
 
 // I.S. : List L terdefinisi dan tidak kosong.
 // F.S. : Elemen pertama list L dilepas dari list dan alamatnya disimpan pada P.
@@ -82,7 +82,4 @@ void showAllPelamar(ListPelamar L);
 // F.S. : Mengembalikan jumlah total elemen pelamar yang ada di dalam list L.
 int countPelamar(ListPelamar L);
 
-// Fungsionalitas Wajib
-
-// Fungsionalitas Opsional
 #endif

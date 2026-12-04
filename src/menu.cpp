@@ -127,24 +127,10 @@ void menuPelamar(ListPelamar &L_Pelamar) {
             case 6:
                 cout << "Masukkan ID Pelamar yang dihapus: ";
                 cin >> id;
-                target = findPelamar(L_Pelamar, id);
 
-                if (target == nullptr) {
-                    cout << "Pelamar tidak ditemukan." << endl;
-                } else {
-                    hapus = nullptr;
-                    if (target == L_Pelamar.first) {
-                        deleteFirstPelamar(L_Pelamar, hapus);
-                    } else if (target == L_Pelamar.last) {
-                        deleteLastPelamar(L_Pelamar, hapus);
-                    } else {
-                        deleteAfterPelamar(L_Pelamar, target->prev, hapus);
-                    }
-                    dealokasiPelamar(hapus);
-                    cout << "Pelamar berhasil dihapus." << endl;
-                }
+                deletePelamarById(L_Pelamar, id);
+
                 break;
-
             case 7:
                 cout << "Fitur rekomendasi butuh ListLowongan dari modul lowongan." << endl;
                 break;

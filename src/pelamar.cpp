@@ -92,10 +92,29 @@ adrPelamar findPelamar(ListPelamar L, string idPelamar){
     }
 }
 
-void deletePelamarById(ListPelamar &L){
-    // I.S :
-    // F.S :
+void deletePelamarById(ListPelamar &L, string idPelamar){
+    // I.S. : List L terdefinisi (mungkin kosong) dan id pelamar yang akan dihapus terdefinisi.
+    // F.S. : Jika pelamar dengan id tersebut ditemukan, elemen dilepas dari list L dan didealokasi;
+    //        jika tidak ditemukan, list L tetap dan pesan tidak ditemukan ditampilkan.
+
+    adrPelamar target = findPelamar(L, idPelamar);
+    adrPelamar hapus = nullptr;
+
+    if (target == nullptr) {
+        cout << "Pelamar tidak ditemukan." << endl;
+    } else {
+        if (target == L.first) {
+            deleteFirstPelamar(L, hapus);
+        } else if (target == L.last) {
+            deleteLastPelamar(L, hapus);
+        } else {
+            deleteAfterPelamar(L, target->prev, hapus);
+        }
+        dealokasiPelamar(hapus);
+        cout << "Pelamar berhasil dihapus." << endl;
+    }
 }
+
 
 void deleteFirstPelamar(ListPelamar &L, adrPelamar &P){
     // I.S. : List L terdefinisi dan tidak kosong.
@@ -148,9 +167,10 @@ void deleteAfterPelamar(ListPelamar &L, adrPelamar Prec, adrPelamar &P){
     }
 }
 
-// I.S. : Pointer P terdefinisi (mungkin nullptr).
-// F.S. : Menampilkan detail satu pelamar ke layar jika P != nullptr.
 void showDetailPelamar(adrPelamar P){
+    // I.S. : Pointer P terdefinisi (mungkin nullptr).
+    // F.S. : Menampilkan detail satu pelamar ke layar jika P != nullptr.
+
     if (P != nullptr) {
         cout << "ID Pelamar  : " << P->info.idPelamar << endl;
         cout << "Nama        : " << P->info.nama << endl;
@@ -160,9 +180,10 @@ void showDetailPelamar(adrPelamar P){
     }
 }
 
-// I.S. : List L terdefinisi (mungkin kosong).
-// F.S. : Menampilkan seluruh data pelamar pada L ke layar, atau pesan kosong jika L kosong.
 void showAllPelamar(ListPelamar L){
+    // I.S. : List L terdefinisi (mungkin kosong).
+    // F.S. : Menampilkan seluruh data pelamar pada L ke layar, atau pesan kosong jika L kosong.
+
     adrPelamar P = L.first;
     int nomor = 1;
 
@@ -183,9 +204,10 @@ void showAllPelamar(ListPelamar L){
     }
 }
 
-// I.S. : List L terdefinisi (mungkin kosong).
-// F.S. : Mengembalikan jumlah total elemen pelamar yang ada di dalam list L.
 int countPelamar(ListPelamar L){
+    // I.S. : List L terdefinisi (mungkin kosong).
+    // F.S. : Mengembalikan jumlah total elemen pelamar yang ada di dalam list L.
+
     int jumlah = 0;
     adrPelamar P = L.first;
     
