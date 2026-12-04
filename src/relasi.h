@@ -11,6 +11,7 @@ struct infotypeLamaran {
     string status;
     string tahap;
     int skorSeleksi;
+};
 
 typedef struct elmLamaran *adrLamaran;
 
