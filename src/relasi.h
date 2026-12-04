@@ -96,8 +96,12 @@ int countPelamarByLowongan(ListLamaran L_Rel, string kodeLow);
 // F.S. : Menampilkan seluruh pelamar yang belum berstatus 'Diterima' di lowongan mana pun.
 void showPelamarBelumDiterima(ListPelamar L_Pel, ListLamaran L_Rel);
 
+// I.S. : Pointer P dan Low terdefinisi (mungkin nullptr).
+// F.S. : Mengembalikan true jika pengalamanTahun pelamar >= minPengalaman lowongan, false jika tidak.
+bool cekSyaratPengalaman(adrPelamar P, adrLowongan Low);
+
 // I.S. : Pointer P valid dan List L_Low terdefinisi.
 // F.S. : Menampilkan lowongan di L_Low dengan kuota > 0 dan minPengalaman <= P->info.pengalamanTahun.
-adrLamaran cekSyaratPengalaman(ListLamaran P, ListLowongan Low);
+void rekomendasiLowongan(adrPelamar P, ListLowongan L_Low);
 
 #endif
