@@ -289,25 +289,3 @@ void rekomendasiLowongan(adrPelamar P, ListLowongan L_Low){
     if (!ada) cout << "Belum ada lowongan yang sesuai." << endl;
 }
 
-void updateTahapSeleksi(ListLamaran &L_Rel, string idPel, string kodeLow, string tahapBaru){
-    // I.S. : Relasi (idPel, kodeLow) ada di L_Rel dengan status == 'Pending'; tahapBaru valid ('Administrasi'/'Tes'/'Wawancara').
-    // F.S. : Atribut info.tahap pada relasi diperbarui menjadi tahapBaru dan progres seleksi ditampilkan ke layar.
-
-    adrLamaran R = findLamaran(L_Rel, idPel, kodeLow);
-    if (R == nullptr){
-        cout << "Lamaran tidak ditemukan!" << endl;
-        return;
-    }
-    if (R->info.status != "Pending"){
-        cout << "Tahap hanya bisa diubah untuk status 'Pending' (saat ini: "
-             << R->info.status << ")." << endl;
-        return;
-    }
-    if (tahapBaru != "Administrasi" && tahapBaru != "Tes" && tahapBaru != "Wawancara"){
-        cout << "Tahap tidak valid! Pilih: Administrasi / Tes / Wawancara." << endl;
-        return;
-    }
-    R->info.tahap = tahapBaru;
-    cout << "Progres seleksi " << idPel << " untuk " << kodeLow
-         << " kini di tahap " << tahapBaru << "." << endl;
-}
