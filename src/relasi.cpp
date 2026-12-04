@@ -269,23 +269,5 @@ void showPelamarBelumDiterima(ListPelamar L_Pel, ListLamaran L_Rel){
     if (!ada) cout << "Semua pelamar sudah diterima." << endl;
 }
 
-void rekomendasiLowongan(adrPelamar P, ListLowongan L_Low){
-    // I.S. : Pointer P valid dan List L_Low terdefinisi.
-    // F.S. : Menampilkan lowongan di L_Low dengan kuota > 0 dan minPengalaman <= P->info.pengalamanTahun.
 
-    if (P == nullptr){
-        cout << "Pelamar tidak valid!" << endl;
-        return;
-    }
-    bool ada = false;
-    cout << "=== Rekomendasi Lowongan untuk " << P->info.nama << " ===" << endl;
-    for (adrLowongan Q = L_Low.first; Q != nullptr; Q = Q->next){
-        if (Q->info.kuota > 0 && Q->info.minPengalaman <= P->info.pengalamanTahun){
-            cout << Q->info.kodeLowongan << " | " << Q->info.posisi << " | " << Q->info.perusahaan
-                 << " | Kuota: " << Q->info.kuota << endl;
-            ada = true;
-        }
-    }
-    if (!ada) cout << "Belum ada lowongan yang sesuai." << endl;
-}
 
