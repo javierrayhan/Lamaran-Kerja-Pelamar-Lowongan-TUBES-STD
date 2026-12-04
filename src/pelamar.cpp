@@ -19,12 +19,12 @@ adrPelamar alokasiPelamar(infotypePelamar data){
     // I.S. : Data pelamar (idPelamar, nama, pendidikanTerakhir, pengalamanTahun) terdefinisi.
     // F.S. : Mengembalikan alamat elemen baru P dengan P->info = data, P->next = nullptr, P->prev = nullptr.
 
-    adrPelamar p = new elmPelamar;
-    p->info = data;
-    p->next = nullptr;
-    p->prev = nullptr;
+    adrPelamar P = new elmPelamar;
+    P->info = data;
+    P->next = nullptr;
+    P->prev = nullptr;
 
-    return p;
+    return P;
 }
 
 void dealokasiPelamar(adrPelamar &P){
@@ -39,7 +39,7 @@ void insertFirstPelamar(ListPelamar &L, adrPelamar P){
     // I.S. : List L terdefinisi (mungkin kosong), P sudah dialokasi.
     // F.S. : P ditambahkan sebagai elemen pertama pada list L (L.first = P).
 
-    if (!isEmptyPelamar(L)){
+    if (L.first == nullptr) {
         L.first = P;
         L.last = P;
     } else {
@@ -60,7 +60,7 @@ void insertLastPelamar(ListPelamar &L, adrPelamar P){
         return;
     }
 
-    if (isEmptyPelamar(L)){
+    if (L.first == nullptr) {
         L.first = P;
         L.last = P;
     } else {
@@ -74,10 +74,10 @@ adrPelamar findPelamar(ListPelamar L, string idPelamar){
     // I.S. : List L terdefinisi (mungkin kosong) dan idPelamar yang dicari terdefinisi.
     // F.S. : Mengembalikan alamat elemen pelamar dengan info.idPelamar == idPelamar, atau nullptr jika tidak ditemukan.
 
-    adrPelamar Q = L.first;;
+    adrPelamar Q = L.first;
     bool found = false;
 
-    while (Q != nullptr ){
+    while (Q != nullptr && !found){
         if (Q->info.idPelamar == idPelamar){
             found = true;
         } else {
@@ -132,13 +132,67 @@ void deleteAfterPelamar(ListPelamar &L, adrPelamar Prec, adrPelamar &P){
     // I.S. : List L terdefinisi, Prec adalah elemen valid di L dan bukan elemen terakhir.
     // F.S. : Elemen setelah Prec dilepas dari list L dan alamatnya disimpan pada P.
 
+    if (Prec == nullptr || Prec->next == nullptr){
+        P = nullptr;
+        return;
+    }
+
     if (Prec->next == L.last){
         deleteLastPelamar(L, P);
     } else {
         P = Prec->next;
-        Prec->next = P->next;;
+        Prec->next = P->next;
         P->next->prev = Prec;
         P->next = nullptr;
         P->prev = nullptr;
     }
+}
+
+// I.S. : Pointer P terdefinisi (mungkin nullptr).
+// F.S. : Menampilkan detail satu pelamar ke layar jika P != nullptr.
+void showDetailPelamar(adrPelamar P){
+    if (P != nullptr) {
+        cout << "ID Pelamar  : " << P->info.idPelamar << endl;
+        cout << "Nama        : " << P->info.nama << endl;
+        cout << "Pendidikan  : " << P->info.pendidikanTerakhir << endl;
+        cout << "Pengalaman  : " << P->info.pengalamanTahun << " tahun" << endl;
+        cout << "----------------------------------------" << endl;
+    }
+}
+
+// I.S. : List L terdefinisi (mungkin kosong).
+// F.S. : Menampilkan seluruh data pelamar pada L ke layar, atau pesan kosong jika L kosong.
+void showAllPelamar(ListPelamar L){
+    adrPelamar P = L.first;
+    int nomor = 1;
+
+    if (L.first == nullptr) {
+        cout << "Daftar pelamar masih kosong." << endl;
+        return;
+    }
+
+    cout << "=== DAFTAR SELURUH PELAMAR (" << countPelamar(L) << " orang) ===" << endl;
+
+    while (P != nullptr) {
+        cout << "[" << nomor << "]" << endl;
+
+        showDetailPelamar(P);
+
+        P = P->next;
+        nomor++;
+    }
+}
+
+// I.S. : List L terdefinisi (mungkin kosong).
+// F.S. : Mengembalikan jumlah total elemen pelamar yang ada di dalam list L.
+int countPelamar(ListPelamar L){
+    int jumlah = 0;
+    adrPelamar P = L.first;
+    
+    while (P != nullptr) {
+        jumlah++;
+        P = P->next;
+    }
+    
+    return jumlah;
 }

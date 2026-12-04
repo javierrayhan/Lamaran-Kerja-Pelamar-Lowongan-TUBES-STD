@@ -41,6 +41,9 @@ void menuUtama(ListPelamar &L_Pelamar) {
 
 void menuPelamar(ListPelamar &L_Pelamar) {
     int pilihan = -1;
+    infotypePelamar data;
+    adrPelamar P, target, hapus;
+    string id;
 
     while (pilihan != 0) {
         cout << "\n----------------------------------------------" << endl;
@@ -58,29 +61,128 @@ void menuPelamar(ListPelamar &L_Pelamar) {
         cout << "----------------------------------------------" << endl;
         cout << "Pilih opsi [0-8]: ";
         cin >> pilihan;
-    }
 
-    switch (pilihan) {
-        case 1:
-            break;
-        case 2:
-            break;
-        case 3:
-            break;
-        case 4:
-            break;
-        case 5:
-            break;
-        case 6:
-            break;
-        case 7:
-            break;
-        case 8:
-            break;
-        case 0:
-            break;
-        default:
-            cout << "[Error] Pilihan tidak valid, coba lagi." << endl;
-            break;
+        switch (pilihan) {
+            case 1:
+                cout << "ID Pelamar (cth: PLM01) : ";
+                cin >> data.idPelamar;
+
+                if (findPelamar(L_Pelamar, data.idPelamar) != nullptr) {
+                    cout << "ID Pelamar sudah terdaftar!" << endl;
+                } else {
+                    cout << "Nama (tanpa spasi)      : ";
+                    cin >> data.nama;
+                    cout << "Pendidikan Terakhir     : ";
+                    cin >> data.pendidikanTerakhir;
+                    cout << "Pengalaman (tahun)      : ";
+                    cin >> data.pengalamanTahun;
+
+                    P = alokasiPelamar(data);
+                    insertFirstPelamar(L_Pelamar, P);
+                    
+                    cout << "Pelamar berhasil ditambah di awal." << endl;
+                }
+
+                break;
+            case 2:
+                cout << "ID Pelamar (cth: PLM01) : ";
+                cin >> data.idPelamar;
+
+                if (findPelamar(L_Pelamar, data.idPelamar) != nullptr) {
+                    cout << "ID Pelamar sudah terdaftar!" << endl;
+                } else {
+                    cout << "Nama (tanpa spasi)      : ";
+                    cin >> data.nama;
+                    cout << "Pendidikan Terakhir     : ";
+                    cin >> data.pendidikanTerakhir;
+                    cout << "Pengalaman (tahun)      : ";
+                    cin >> data.pengalamanTahun;
+
+                    P = alokasiPelamar(data);
+                    insertLastPelamar(L_Pelamar, P);
+                    cout << "Pelamar berhasil ditambah di akhir." << endl;
+                }
+                break;
+
+            case 3:
+                showAllPelamar(L_Pelamar);
+                break;
+
+            case 4:
+                cout << "Masukkan ID Pelamar yang dicari: ";
+                cin >> id;
+                P = findPelamar(L_Pelamar, id);
+
+                if (P != nullptr) {
+                    showDetailPelamar(P);
+                } else {
+                    cout << "Pelamar tidak ditemukan." << endl;
+                }
+                break;
+
+            case 5:
+                cout << "Total pelamar terdaftar: " << countPelamar(L_Pelamar) << " orang." << endl;
+                break;
+
+            case 6:
+                cout << "Masukkan ID Pelamar yang dihapus: ";
+                cin >> id;
+                target = findPelamar(L_Pelamar, id);
+
+                if (target == nullptr) {
+                    cout << "Pelamar tidak ditemukan." << endl;
+                } else {
+                    hapus = nullptr;
+                    if (target == L_Pelamar.first) {
+                        deleteFirstPelamar(L_Pelamar, hapus);
+                    } else if (target == L_Pelamar.last) {
+                        deleteLastPelamar(L_Pelamar, hapus);
+                    } else {
+                        deleteAfterPelamar(L_Pelamar, target->prev, hapus);
+                    }
+                    dealokasiPelamar(hapus);
+                    cout << "Pelamar berhasil dihapus." << endl;
+                }
+                break;
+
+            case 7:
+                cout << "Fitur rekomendasi butuh ListLowongan dari modul lowongan." << endl;
+                break;
+
+            case 8:
+                data.idPelamar = "PLM01";
+                data.nama = "Budi_Santoso";
+                data.pendidikanTerakhir = "S1";
+                data.pengalamanTahun = 3;
+                insertLastPelamar(L_Pelamar, alokasiPelamar(data));
+
+                data.idPelamar = "PLM02";
+                data.nama = "Sari_Rahmawati";
+                data.pendidikanTerakhir = "S1";
+                data.pengalamanTahun = 1;
+                insertLastPelamar(L_Pelamar, alokasiPelamar(data));
+
+                data.idPelamar = "PLM03";
+                data.nama = "Andi_Pratama";
+                data.pendidikanTerakhir = "D3";
+                data.pengalamanTahun = 0;
+                insertLastPelamar(L_Pelamar, alokasiPelamar(data));
+
+                data.idPelamar = "PLM04";
+                data.nama = "Dina_Amelia";
+                data.pendidikanTerakhir = "S2";
+                data.pengalamanTahun = 4;
+                insertLastPelamar(L_Pelamar, alokasiPelamar(data));
+
+                cout << "4 data dummy pelamar berhasil dimuat!" << endl;
+                break;
+
+            case 0:
+                break;
+
+            default:
+                cout << "Pilihan tidak valid, coba lagi." << endl;
+                break;
+        }
     }
 }
