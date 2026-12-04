@@ -131,11 +131,11 @@ void menuPelamar(ListPelamar &L_Pelamar) {
                 deletePelamarById(L_Pelamar, id);
 
                 break;
-            case 7:
+            case 7: //belum bikin algoritmanya
                 cout << "Fitur rekomendasi butuh ListLowongan dari modul lowongan." << endl;
                 break;
 
-            case 8:
+            case 8: //butuh implementasi BST
                 data.idPelamar = "PLM01";
                 data.nama = "Budi_Santoso";
                 data.pendidikanTerakhir = "S1";
