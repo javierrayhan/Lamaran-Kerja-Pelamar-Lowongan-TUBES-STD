@@ -70,10 +70,6 @@ void deleteAfterLowongan(ListLowongan &L, adrLowongan Prec, adrLowongan &P);
 // F.S. : Jika lowongan dengan kode tersebut ditemukan, node dilepas dari list L dan dideallocate.
 void deleteLowonganByKode(ListLowongan &L, string kode);
 
-// I.S. : List L, L_Rel, dan BST terdefinisi; kode lowongan target terdefinisi.
-// F.S. : Seluruh node relasi yang menunjuk ke lowongan tersebut dihapus dari L_Rel & BST, lalu node Lowongan dihapus dari L.
-// void deleteLowongan(ListLowongan &L, ListLamaran &L_Rel, adrBST &root, string kode);
-
 // I.S. : Pointer P terdefinisi (mungkin nullptr).
 // F.S. : Menampilkan detail satu lowongan ke layar jika P != nullptr.
 void showDetailLowongan(adrLowongan P);

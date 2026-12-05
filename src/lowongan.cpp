@@ -158,13 +158,6 @@ void deleteLowonganByKode(ListLowongan &L, string kode) {
     }
 }
 
-/*
-void deleteLowongan(ListLowongan &L, ListLamaran &L_Rel, adrBST &root, string kode) {
-    // I.S. : List L, L_Rel, dan BST terdefinisi; kode lowongan target terdefinisi.
-    // F.S. : Seluruh node relasi yang menunjuk ke lowongan tersebut dihapus dari L_Rel & BST, lalu node Lowongan dihapus dari L.
-    // relasi & bst belum dibuat
-}*/
-
 void showDetailLowongan(adrLowongan P) {
     // I.S. : Pointer P terdefinisi (mungkin nullptr).
     // F.S. : Menampilkan detail satu lowongan ke layar jika P != nullptr.

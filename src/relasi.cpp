@@ -193,6 +193,12 @@ void deleteLamaran(ListLamaran &L_Rel, adrBST &root, string idPel, string kodeLo
     }
 }
 
+void deleteLowongan(ListLowongan &L, ListLamaran &L_Rel, adrBST &root, string kode){
+    // I.S. : List L, L_Rel, dan BST terdefinisi; kode lowongan target terdefinisi.
+    // F.S. : Seluruh node relasi yang menunjuk ke lowongan tersebut dihapus dari L_Rel & BST, lalu node Lowongan dihapus dari L.
+
+}
+
 void showLowonganTerpopuler(ListLowongan L_Low, ListLamaran L_Rel) {
     // I.S. : List L_Low dan L_Rel terdefinisi.
     // F.S. : Jumlah node di L_Rel dihitung untuk setiap lowongan di L_Low, lalu lowongan dengan jumlah pelamar terbanyak ditampilkan.
