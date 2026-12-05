@@ -37,6 +37,7 @@ void deallocateLamaran(adrLamaran &R) {
     // F.S. : Memori yang ditempati node R didealokasi (delete R) dan R di-set ke nullptr.
 
     delete R;
+
     R = nullptr;
 }
 
@@ -136,11 +137,15 @@ void showPelamarByLowongan(ListLamaran L_Rel, string kodeLow) {
     bool valid = false;
 
     cout << "=== Pelamar pada lowongan " << kodeLow << " ===" << endl;
+
     while (Q != nullptr) {
         if (Q->child->info.kodeLowongan == kodeLow) {
-            cout << Q->parent->info.idPelamar << " | " << Q->parent->info.nama
-                 << " | " << Q->info.status << " | Tahap: " << Q->info.tahap
-                 << " | Skor: " << Q->info.skorSeleksi << endl;
+            cout << Q->parent->info.idPelamar 
+                << " | " << Q->parent->info.nama
+                << " | " << Q->info.status 
+                << " | Tahap: " << Q->info.tahap
+                << " | Skor: " << Q->info.skorSeleksi
+                << endl;
 
             valid = true;
         }
@@ -163,10 +168,12 @@ void showLowonganByPelamar(ListLamaran L_Rel, string idPel) {
     cout << "=== Lowongan yang dilamar " << idPel << " ===" << endl;
     while (Q != nullptr) {
         if (Q->parent->info.idPelamar == idPel) {
-            cout << Q->child->info.kodeLowongan << " | " << Q->child->info.posisi
-                 << " | " << Q->child->info.perusahaan
-                 << " | " << Q->info.status << " | Tahap: " << Q->info.tahap
-                 << " | Skor: " << Q->info.skorSeleksi << endl;
+            cout << Q->child->info.kodeLowongan 
+                << " | " << Q->child->info.posisi
+                << " | " << Q->child->info.perusahaan
+                << " | " << Q->info.status 
+                << " | Tahap: " << Q->info.tahap
+                << " | Skor: " << Q->info.skorSeleksi << endl;
 
             valid = true;
         }
@@ -193,11 +200,80 @@ void deleteLamaran(ListLamaran &L_Rel, adrBST &root, string idPel, string kodeLo
     }
 }
 
-void deleteLowongan(ListLowongan &L, ListLamaran &L_Rel, adrBST &root, string kode){
+void deleteLowongan(ListLowongan &L, ListLamaran &L_Rel, adrBST &root, string kode) {
     // I.S. : List L, L_Rel, dan BST terdefinisi; kode lowongan target terdefinisi.
     // F.S. : Seluruh node relasi yang menunjuk ke lowongan tersebut dihapus dari L_Rel & BST, lalu node Lowongan dihapus dari L.
 
+    adrLowongan target = findLowongan(L, kode);
+    if (target == nullptr) {
+        cout << "Lowongan dengan kode " << kode << " tidak ditemukan." << endl;
+
+        return;
+    }
+
+    adrLamaran R = L_Rel.first;
+    adrLamaran nextR;
+
+    while (R != nullptr) {
+        nextR = R->next;
+
+        if (R->child == target) {
+            hapusNodeLamaran(L_Rel, root, R);
+        }
+
+        R = nextR;
+    }
+
+    adrLowongan hapus = nullptr;
+
+    if (target == L.first) {
+        deleteFirstLowongan(L, hapus);
+    } else if (target == L.last) {
+        deleteLastLowongan(L, hapus);
+    } else {
+        deleteAfterLowongan(L, target->prev, hapus);
+    }
+
+    deallocateLowongan(hapus);
+    cout << "Lowongan " << kode << " dengan seluruh lamarannya berhasil dihapus." << endl;
 }
+
+void deletePelamar(ListPelamar &L_Pel, ListLamaran &L_Rel, adrBST &root, string idPel) {
+    // I.S. : List L_Pel, L_Rel, dan BST terdefinisi; idPel target terdefinisi.
+    // F.S. : Seluruh node relasi yang menunjuk ke pelamar tersebut dihapus dari L_Rel & BST, lalu node Pelamar dihapus dari L_Pel.
+
+    adrPelamar target = findPelamar(L_Pel, idPel);
+
+    if (target == nullptr) {
+        cout << "Pelamar dengan ID " << idPel << " tidak ditemukan." << endl;
+        return;
+    }
+
+    adrLamaran R = L_Rel.first;
+    adrLamaran nextR;
+
+    while (R != nullptr) {
+        nextR = R->next;
+        if (R->parent == target) {
+            hapusNodeLamaran(L_Rel, root, R);
+        }
+        R = nextR;
+    }
+
+    adrPelamar hapus = nullptr;
+
+    if (target == L_Pel.first) {
+        deleteFirstPelamar(L_Pel, hapus);
+    } else if (target == L_Pel.last) {
+        deleteLastPelamar(L_Pel, hapus);
+    } else {
+        deleteAfterPelamar(L_Pel, target->prev, hapus);
+    }
+
+    deallocatePelamar(hapus);
+    cout << "Pelamar " << idPel << " dengan seluruh lamarannya berhasil dihapus." << endl;
+}
+
 
 void showLowonganTerpopuler(ListLowongan L_Low, ListLamaran L_Rel) {
     // I.S. : List L_Low dan L_Rel terdefinisi.
@@ -320,10 +396,10 @@ void showAllLowonganWithPelamar(ListLowongan L_Low, ListLamaran L_Rel) {
     cout << "=== Seluruh Lowongan dan Pelamarnya ===" << endl;
     while (Q != nullptr) {
         cout << Q->info.kodeLowongan
-             << " | " << Q->info.posisi
-             << " | " << Q->info.perusahaan
-             << " | Kuota: " << Q->info.kuota 
-             << endl;
+            << " | " << Q->info.posisi
+            << " | " << Q->info.perusahaan
+            << " | Kuota: " << Q->info.kuota 
+            << endl;
 
         valid = false;
         R = L_Rel.first;
@@ -337,7 +413,7 @@ void showAllLowonganWithPelamar(ListLowongan L_Low, ListLamaran L_Rel) {
                     << " | Skor: " << R->info.skorSeleksi 
                     << endl;
             
-                     valid = true;
+                    valid = true;
             }
 
             R = R->next;
@@ -365,6 +441,7 @@ int countLowonganByPelamar(ListLamaran L_Rel, string idPel) {
 
         R = R->next;
     }
+
     return jml;
 }
 
@@ -393,23 +470,23 @@ void showPelamarBelumDiterima(ListPelamar L_Pel, ListLamaran L_Rel) {
     adrPelamar Q = L_Pel.first;
     adrLamaran R;
     bool valid = false;
-    bool diterima;
+    bool accept;
 
     cout << "=== Pelamar yang Belum Diterima di Lowongan Manapun ===" << endl;
     
     while (Q != nullptr) {
-        diterima = false;
+        accept = false;
         R = L_Rel.first;
 
-        while (R != nullptr && !diterima) {
+        while (R != nullptr && !accept) {
             if (R->parent == Q && R->info.status == "Diterima") {
-                diterima = true;
+                accept = true;
             }
 
             R = R->next;
         }
 
-        if (!diterima) {
+        if (!accept) {
             cout << Q->info.idPelamar
                 << " | " << Q->info.nama
                 << " | " << Q->info.pendidikanTerakhir

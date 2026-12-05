@@ -1,6 +1,6 @@
 #include "menu.h"
 
-void menuUtama(ListPelamar &L_Pelamar, ListLowongan &L_Lowongan) {
+void menuUtama(ListPelamar &L_Pelamar, ListLowongan &L_Lowongan, ListLamaran &L_Lamaran, adrBST &root) {
     int pilihan = -1;
 
     while (pilihan != 0) {
@@ -19,10 +19,10 @@ void menuUtama(ListPelamar &L_Pelamar, ListLowongan &L_Lowongan) {
 
         switch (pilihan) {
             case 1:
-                menuPelamar(L_Pelamar);
+                menuPelamar(L_Pelamar, L_Lowongan, L_Lamaran, root);
                 break;
             case 2:
-                menuLowongan(L_Lowongan);
+                menuLowongan(L_Lowongan, L_Lamaran, root);
                 break;
             case 3:
                 break;
@@ -39,10 +39,10 @@ void menuUtama(ListPelamar &L_Pelamar, ListLowongan &L_Lowongan) {
     }
 }
 
-void menuPelamar(ListPelamar &L_Pelamar) {
+void menuPelamar(ListPelamar &L_Pelamar, ListLowongan L_Lowongan, ListLamaran &L_Lamaran, adrBST &root) {
     int pilihan = -1;
     infotypePelamar data;
-    adrPelamar P, target, hapus;
+    adrPelamar P;
     string id;
 
     while (pilihan != 0) {
@@ -79,11 +79,10 @@ void menuPelamar(ListPelamar &L_Pelamar) {
 
                     P = allocatePelamar(data);
                     insertFirstPelamar(L_Pelamar, P);
-                    
                     cout << "Pelamar berhasil ditambah di awal." << endl;
                 }
-
                 break;
+
             case 2:
                 cout << "ID Pelamar (cth: PLM01) : ";
                 cin >> data.idPelamar;
@@ -127,15 +126,17 @@ void menuPelamar(ListPelamar &L_Pelamar) {
             case 6:
                 cout << "Masukkan ID Pelamar yang dihapus: ";
                 cin >> id;
-
-                deletePelamarById(L_Pelamar, id);
-
-                break;
-            case 7: //belum bikin algoritmanya
-                cout << "Fitur rekomendasi butuh ListLowongan dari modul lowongan." << endl;
+                deletePelamar(L_Pelamar, L_Lamaran, root, id);
                 break;
 
-            case 8: //butuh implementasi BST
+            case 7:
+                cout << "Masukkan ID Pelamar: ";
+                cin >> id;
+                P = findPelamar(L_Pelamar, id);
+                rekomendasiLowongan(P, L_Lowongan);
+                break;
+
+            case 8:
                 data.idPelamar = "PLM01";
                 data.nama = "Budi_Santoso";
                 data.pendidikanTerakhir = "S1";
@@ -173,7 +174,7 @@ void menuPelamar(ListPelamar &L_Pelamar) {
     }
 }
 
-void menuLowongan(ListLowongan &L_Lowongan) {
+void menuLowongan(ListLowongan &L_Lowongan, ListLamaran &L_Lamaran, adrBST &root) {
     int pilihan = -1;
     infotypeLowongan data;
     adrLowongan Low;
@@ -240,9 +241,9 @@ void menuLowongan(ListLowongan &L_Lowongan) {
             case 5:
                 cout << "Masukkan Kode Lowongan yang dihapus: ";
                 cin >> kode;
-
-                deleteLowonganByKode(L_Lowongan, kode);
+                deleteLowongan(L_Lowongan, L_Lamaran, root, kode);
                 break;
+
             case 6:
                 data.kodeLowongan = "LOW01";
                 data.posisi = "Backend_Engineer";

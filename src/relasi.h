@@ -7,6 +7,9 @@
 #include "lowongan.h"
 using namespace std;
 
+struct NodeBST;
+typedef NodeBST *adrBST;
+
 struct infotypeLamaran {
     string status;
     string tahap;
@@ -75,6 +78,10 @@ void deleteLamaran(ListLamaran &L_Rel, adrBST &root, string idPel, string kodeLo
 // I.S. : List L, L_Rel, dan BST terdefinisi; kode lowongan target terdefinisi.
 // F.S. : Seluruh node relasi yang menunjuk ke lowongan tersebut dihapus dari L_Rel & BST, lalu node Lowongan dihapus dari L.
 void deleteLowongan(ListLowongan &L, ListLamaran &L_Rel, adrBST &root, string kode);
+
+// I.S. : List L_Pel, L_Rel, dan BST terdefinisi; idPel target terdefinisi.
+// F.S. : Seluruh node relasi yang menunjuk ke pelamar tersebut dihapus dari L_Rel & BST, lalu node Pelamar dihapus dari L_Pel.
+void deletePelamar(ListPelamar &L_Pel, ListLamaran &L_Rel, adrBST &root, string idPel);
 
 // I.S. : List L_Low dan L_Rel terdefinisi.
 // F.S. : Jumlah node di L_Rel dihitung untuk setiap lowongan di L_Low, lalu lowongan dengan jumlah pelamar terbanyak ditampilkan.
