@@ -3,14 +3,11 @@
 
 #include <iostream>
 #include <string>
-using namespace std;
-
 #include "pelamar.h"
 #include "lowongan.h"
-#include "relasi.h"   // adrLamaran, adrLowongan, dan forward declaration: struct NodeBST; typedef NodeBST *adrBST;
+#include "relasi.h"
+using namespace std;
 
-// Node BST: key = skor seleksi, menunjuk ke satu node relasi (lamaran).
-// Skor yang sama dimasukkan ke subtree kanan (skor >= root->skor).
 struct NodeBST {
     int skor;
     adrLamaran lamaran;
@@ -18,29 +15,35 @@ struct NodeBST {
     adrBST right;
 };
 
-// ===================== PRIMITIF BST =====================
-
 // I.S. : root belum terdefinisi.
-// F.S. : root = nullptr (pohon kosong).
+// F.S. : Terbentuk BST kosong dengan root = nullptr.
 void createTree(adrBST &root);
+
+// I.S. : root terdefinisi (mungkin kosong).
+// F.S. : Mengembalikan true jika BST kosong (root == nullptr), dan false jika tidak.
+bool isEmptyBST(adrBST root);
 
 // I.S. : skor dan pointer adrLam terdefinisi.
 // F.S. : Mengembalikan node BST baru dengan skor, lamaran = adrLam, left = nullptr, right = nullptr.
 adrBST alokasiNodeBST(int skor, adrLamaran adrLam);
 
-// I.S. : root terdefinisi (mungkin nullptr, memenuhi invariant BST); P sudah dialokasi.
+// I.S. : P adalah alamat node BST yang valid (tidak nullptr).
+// F.S. : Memori yang ditempati node P didealokasi (delete P) dan P di-set ke nullptr.
+void dealokasiNodeBST(adrBST &P);
+
+// I.S. : root terdefinisi (mungkin kosong, memenuhi invariant BST); P sudah dialokasi.
 // F.S. : P disisipkan pada posisi yang tepat: skor < root->skor ke kiri, skor >= root->skor ke kanan.
 void insertBST(adrBST &root, adrBST P);
 
-// I.S. : root terdefinisi (mungkin nullptr), skor terdefinisi.
+// I.S. : root terdefinisi (mungkin kosong), skor terdefinisi.
 // F.S. : Mengembalikan alamat node dengan skor == skor yang dicari, atau nullptr jika tidak ada.
 adrBST searchBST(adrBST root, int skor);
 
-// I.S. : root terdefinisi (mungkin nullptr).
+// I.S. : root terdefinisi (mungkin kosong).
 // F.S. : Mengembalikan node dengan skor terkecil (paling kiri), atau nullptr jika pohon kosong.
 adrBST findMinBST(adrBST root);
 
-// I.S. : root terdefinisi (mungkin nullptr).
+// I.S. : root terdefinisi (mungkin kosong).
 // F.S. : Mengembalikan node dengan skor terbesar (paling kanan), atau nullptr jika pohon kosong.
 adrBST findMaxBST(adrBST root);
 
@@ -56,48 +59,49 @@ void deleteBST(adrBST &root, int skor, adrLamaran adrLam);
 // F.S. : Jika P != nullptr, menampilkan satu baris: skor, pelamar, lowongan, dan status lamaran.
 void tampilNodeBST(adrBST P);
 
-// I.S. : root terdefinisi (mungkin nullptr).
+// I.S. : root terdefinisi (mungkin kosong).
 // F.S. : Menampilkan node dengan urutan Left -> Root -> Right (skor naik).
 void inOrder(adrBST root);
 
-// I.S. : root terdefinisi (mungkin nullptr).
+// I.S. : root terdefinisi (mungkin kosong).
 // F.S. : Menampilkan node dengan urutan Root -> Left -> Right.
 void preOrder(adrBST root);
 
-// I.S. : root terdefinisi (mungkin nullptr).
+// I.S. : root terdefinisi (mungkin kosong).
 // F.S. : Menampilkan node dengan urutan Left -> Right -> Root.
 void postOrder(adrBST root);
 
-// I.S. : root terdefinisi (mungkin nullptr).
+// I.S. : root terdefinisi (mungkin kosong).
 // F.S. : Menampilkan node dengan urutan Right -> Root -> Left sehingga seluruh hasil seleksi
 //        terkunjungi dari skor tertinggi ke terendah.
-void reverseInorder(adrBST root);
+void reverseInOrder(adrBST root);
 
-// I.S. : root terdefinisi (mungkin nullptr).
+// I.S. : root terdefinisi (mungkin kosong).
 // F.S. : Mengembalikan tinggi pohon (pohon kosong = 0, satu node = 1).
 int heightBST(adrBST root);
 
-// I.S. : root terdefinisi (mungkin nullptr).
+// I.S. : root terdefinisi (mungkin kosong).
 // F.S. : Mengembalikan jumlah seluruh node dalam pohon.
-int countNodeBST(adrBST root);
+int countNodesBST(adrBST root);
 
-// I.S. : root terdefinisi (mungkin nullptr).
+// I.S. : root terdefinisi (mungkin kosong).
 // F.S. : Menampilkan skor terendah, skor tertinggi, tinggi pohon, dan jumlah node;
 //        atau pesan 'BST kosong' jika root == nullptr.
 void showStatistikBST(adrBST root);
 
-// ===================== FITUR WAJIB TOPIK 15 =====================
-
-// FITUR WAJIB #1 - Penilaian & insert BST
 // I.S. : adrLam valid dan berstatus 'Pending' (lolos syarat pengalaman) serta belum pernah dinilai
 //        (skorSeleksi == -1); skor dalam rentang 0..100.
 // F.S. : adrLam->info.skorSeleksi = skor, lalu node BST dialokasi dan dimasukkan lewat insertBST().
 //        Jika syarat tidak terpenuhi, ditampilkan pesan error dan BST tidak berubah.
 void nilaiLamaran(adrBST &root, adrLamaran adrLam, int skor);
 
-// FITUR WAJIB #2 - Ranking & penerimaan sesuai kuota
+// I.S. : root BST valid, Low valid, urutan terdefinisi (awal 0).
+// F.S. : Node milik Low ditelusuri dari skor tertinggi ke terendah; urutan bertambah tiap node milik Low,
+//        peringkat ditampilkan, status = 'Diterima' jika urutan <= kuota, selain itu 'Ditolak'.
+void rankingKuota(adrBST root, adrLowongan Low, int &urutan);
+
 // I.S. : root adalah BST valid dan Low menunjuk lowongan target dengan kuota K > 0.
-// F.S. : Reverse Inorder pada BST, memfilter node dengan lamaran->child == Low, menampilkan peringkat
+// F.S. : Reverse InOrder pada BST, memfilter node dengan lamaran->child == Low, menampilkan peringkat
 //        #1..N, mengubah status K pelamar teratas menjadi 'Diterima' dan sisanya 'Ditolak'.
 void seleksiKuotaLowongan(adrBST root, adrLowongan Low);
 
