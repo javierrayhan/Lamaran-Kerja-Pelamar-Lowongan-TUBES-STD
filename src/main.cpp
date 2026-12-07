@@ -1,5 +1,6 @@
 #include <iostream>
 #include "menu.h"
+#include "bst_seleksi.h"
 using namespace std;
 
 int main() {
@@ -12,7 +13,8 @@ int main() {
     ListLamaran L_Lamaran;
     createListLamaran(L_Lamaran);
 
-    adrBST root = nullptr;
+    adrBST root;
+    createTree(root);
 
     menuUtama(L_Pelamar, L_Lowongan, L_Lamaran, root);
 }

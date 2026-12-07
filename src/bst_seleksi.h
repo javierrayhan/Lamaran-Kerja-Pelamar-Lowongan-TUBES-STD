@@ -5,8 +5,13 @@
 #include <string>
 #include "pelamar.h"
 #include "lowongan.h"
-#include "relasi.h"
 using namespace std;
+
+struct elmLamaran;
+typedef elmLamaran *adrLamaran;
+
+struct NodeBST;
+typedef NodeBST *adrBST;
 
 struct NodeBST {
     int skor;

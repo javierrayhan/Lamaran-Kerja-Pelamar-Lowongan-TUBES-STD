@@ -1,4 +1,5 @@
 #include "bst_seleksi.h"
+#include "relasi.h"
 
 void createTree(adrBST &root) {
     root = nullptr;

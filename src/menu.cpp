@@ -28,7 +28,7 @@ void menuUtama(ListPelamar &L_Pelamar, ListLowongan &L_Lowongan, ListLamaran &L_
                 menuLamaran(L_Pelamar, L_Lowongan, L_Lamaran, root);
                 break;
             case 4:
-                cout << "Modul BST belum dibuat." << endl;
+                menuSeleksiBST(L_Lowongan, L_Lamaran, root);
                 break;
             case 5:
                 menuLaporan(L_Pelamar, L_Lowongan, L_Lamaran);
@@ -471,6 +471,96 @@ void menuLaporan(ListPelamar L_Pelamar, ListLowongan L_Lowongan, ListLamaran L_L
             case 0:
                 break;
 
+            default:
+                cout << "Pilihan tidak valid, coba lagi." << endl;
+                break;
+        }
+    }
+}
+
+void menuSeleksiBST(ListLowongan L_Lowongan, ListLamaran L_Lamaran, adrBST &root) {
+    int pilihan = -1;
+    int skor;
+    string idPel, kodeLow;
+    adrLamaran R;
+    adrLowongan Low;
+    adrBST search;
+
+    while (pilihan != 0) {
+        cout << "\n----------------------------------------------" << endl;
+        cout << "           PENILAIAN & RANKING BST            " << endl;
+        cout << "----------------------------------------------" << endl;
+        cout << "1. Beri Skor Seleksi Lamaran & Insert BST " << endl;
+        cout << "2. Ranking & Terima Sesuai Kuota Lowongan " << endl;
+        cout << "3. Cari Lamaran di BST (by Skor)         " << endl;
+        cout << "4. Traversal In-Order (Skor Naik)        " << endl;
+        cout << "5. Traversal Pre-Order                   " << endl;
+        cout << "6. Traversal Post-Order                  " << endl;
+        cout << "7. Traversal Reverse In-Order (Skor Turun) " << endl;
+        cout << "8. Statistik BST (Min, Max, Tinggi, Count) " << endl;
+        cout << "0. Kembali ke Menu Utama                  " << endl;
+        cout << "----------------------------------------------" << endl;
+        cout << "Pilih opsi [0-8]: ";
+        cin >> pilihan;
+
+        switch (pilihan) {
+            case 1:
+                cout << "Masukkan ID Pelamar    : ";
+                cin >> idPel;
+                cout << "Masukkan Kode Lowongan : ";
+                cin >> kodeLow;
+
+                R = findLamaran(L_Lamaran, idPel, kodeLow);
+
+                if (R == nullptr) {
+                    cout << "Data lamaran tidak ditemukan." << endl;
+                } else {
+                    cout << "Masukkan Skor Seleksi (0-100): ";
+                    cin >> skor;
+
+                    nilaiLamaran(root, R, skor);
+                }
+
+                break;
+            case 2:
+                cout << "Masukkan Kode Lowongan: ";
+                cin >> kodeLow;
+
+                Low = findLowongan(L_Lowongan, kodeLow);
+
+                seleksiKuotaLowongan(root, Low);
+
+                break;
+            case 3:
+                cout << "Masukkan Skor yang dicari: ";
+                cin >> skor;
+
+                search = searchBST(root, skor);
+
+                if (search != nullptr) {
+                    tampilNodeBST(search);
+                } else {
+                    cout << "Node dengan skor " << skor << " tidak ditemukan di BST." << endl;
+                }
+                
+                break;
+            case 4:
+                inOrder(root);
+                break;
+            case 5:
+                preOrder(root);
+                break;
+            case 6:
+                postOrder(root);
+                break;
+            case 7:
+                reverseInOrder(root);
+                break;
+            case 8:
+                showStatistikBST(root);
+                break;
+            case 0:
+                break;
             default:
                 cout << "Pilihan tidak valid, coba lagi." << endl;
                 break;

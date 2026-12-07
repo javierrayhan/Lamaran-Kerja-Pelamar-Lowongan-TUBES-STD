@@ -5,10 +5,8 @@
 #include <string>
 #include "pelamar.h"
 #include "lowongan.h"
-using namespace std;
 
-struct NodeBST;
-typedef NodeBST *adrBST;
+using namespace std;
 
 struct infotypeLamaran {
     string status;
@@ -31,7 +29,7 @@ struct ListLamaran {
     adrLamaran last;
 };
 
-
+#include "bst_seleksi.h"
 
 void createListLamaran(ListLamaran &L);
  // I.S. : List L (belum terinisialisasi).

@@ -1,4 +1,5 @@
 #include "relasi.h"
+#include "bst_seleksi.h"
 
 void createListLamaran(ListLamaran &L) {
     // I.S. : List L (belum terinisialisasi).
@@ -81,7 +82,9 @@ void hapusNodeLamaran(ListLamaran &L_Rel, adrBST &root, adrLamaran R) {
     // I.S. : L_Rel dan BST terdefinisi; R adalah node valid di L_Rel.
     // F.S. : R dihapus dari BST (jika ada), dilepas dari L_Rel, lalu didealokasi.
 
-    // deleteBST(root, R); // bst belum dibuat
+    if (R->info.skorSeleksi != -1) {
+        deleteBST(root, R->info.skorSeleksi, R);
+    }
 
     if (R->prev != nullptr) {
         R->prev->next = R->next;
