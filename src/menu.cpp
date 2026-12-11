@@ -1,6 +1,8 @@
 #include "menu.h"
 
 void menuUtama(ListPelamar &L_Pelamar, ListLowongan &L_Lowongan, ListLamaran &L_Lamaran, adrBST &root) {
+    infotypePelamar dataPel;
+    infotypeLowongan dataLow;
     int pilihan = -1;
 
     while (pilihan != 0) {
@@ -12,9 +14,10 @@ void menuUtama(ListPelamar &L_Pelamar, ListLowongan &L_Lowongan, ListLamaran &L_
         cout << "3. Transaksi Pengajuan Lamaran  " << endl;
         cout << "4. Penilaian & Ranking BST      " << endl;
         cout << "5. Laporan & Analitik Sistem    " << endl;
+        cout << "6. Load Semua Data Dummy (Pelamar, Lowongan, Lamaran)" << endl;
         cout << "0. Keluar" << endl;
         cout << "----------------------------------------------" << endl;
-        cout << "Pilih menu [0-5]: ";
+        cout << "Pilih menu [0-6]: ";
         cin >> pilihan;
 
         switch (pilihan) {
@@ -33,6 +36,70 @@ void menuUtama(ListPelamar &L_Pelamar, ListLowongan &L_Lowongan, ListLamaran &L_
             case 5:
                 menuLaporan(L_Pelamar, L_Lowongan, L_Lamaran);
                 break;
+            case 6:
+                if (findPelamar(L_Pelamar, "PLM01") == nullptr) {
+                    dataPel.idPelamar = "PLM01";
+                    dataPel.nama = "Budi_Santoso";
+                    dataPel.pendidikanTerakhir = "S1";
+                    dataPel.pengalamanTahun = 3;
+                    insertLastPelamar(L_Pelamar, allocatePelamar(dataPel));
+                }
+                if (findPelamar(L_Pelamar, "PLM02") == nullptr) {
+                    dataPel.idPelamar = "PLM02";
+                    dataPel.nama = "Sari_Rahmawati";
+                    dataPel.pendidikanTerakhir = "S1";
+                    dataPel.pengalamanTahun = 1;
+                    insertLastPelamar(L_Pelamar, allocatePelamar(dataPel));
+                }
+                if (findPelamar(L_Pelamar, "PLM03") == nullptr) {
+                    dataPel.idPelamar = "PLM03";
+                    dataPel.nama = "Andi_Pratama";
+                    dataPel.pendidikanTerakhir = "D3";
+                    dataPel.pengalamanTahun = 0;
+                    insertLastPelamar(L_Pelamar, allocatePelamar(dataPel));
+                }
+                if (findPelamar(L_Pelamar, "PLM04") == nullptr) {
+                    dataPel.idPelamar = "PLM04";
+                    dataPel.nama = "Dina_Amelia";
+                    dataPel.pendidikanTerakhir = "S2";
+                    dataPel.pengalamanTahun = 4;
+                    insertLastPelamar(L_Pelamar, allocatePelamar(dataPel));
+                }
+
+                // 2. Load 3 Data Dummy Lowongan (cek duplikat Kode)
+                if (findLowongan(L_Lowongan, "LOW01") == nullptr) {
+                    dataLow.kodeLowongan = "LOW01";
+                    dataLow.posisi = "Backend_Engineer";
+                    dataLow.perusahaan = "GoTo";
+                    dataLow.kuota = 2;
+                    dataLow.minPengalaman = 2;
+                    insertLastLowongan(L_Lowongan, allocateLowongan(dataLow));
+                }
+                if (findLowongan(L_Lowongan, "LOW02") == nullptr) {
+                    dataLow.kodeLowongan = "LOW02";
+                    dataLow.posisi = "UI_UX_Designer";
+                    dataLow.perusahaan = "Traveloka";
+                    dataLow.kuota = 1;
+                    dataLow.minPengalaman = 1;
+                    insertLastLowongan(L_Lowongan, allocateLowongan(dataLow));
+                }
+                if (findLowongan(L_Lowongan, "LOW03") == nullptr) {
+                    dataLow.kodeLowongan = "LOW03";
+                    dataLow.posisi = "Junior_QA";
+                    dataLow.perusahaan = "Shopee";
+                    dataLow.kuota = 3;
+                    dataLow.minPengalaman = 0;
+                    insertLastLowongan(L_Lowongan, allocateLowongan(dataLow));
+                }
+
+                ajukanLamaran(L_Lamaran, findPelamar(L_Pelamar, "PLM01"), findLowongan(L_Lowongan, "LOW01"));
+                ajukanLamaran(L_Lamaran, findPelamar(L_Pelamar, "PLM03"), findLowongan(L_Lowongan, "LOW01"));
+                ajukanLamaran(L_Lamaran, findPelamar(L_Pelamar, "PLM02"), findLowongan(L_Lowongan, "LOW02"));
+                ajukanLamaran(L_Lamaran, findPelamar(L_Pelamar, "PLM04"), findLowongan(L_Lowongan, "LOW01"));
+                ajukanLamaran(L_Lamaran, findPelamar(L_Pelamar, "PLM04"), findLowongan(L_Lowongan, "LOW03"));
+
+                cout << "Semua data dummy (Pelamar, Lowongan, dan Lamaran) selesai diproses!" << endl;
+                break;
             case 0:
                 break;
             default:
@@ -44,6 +111,7 @@ void menuUtama(ListPelamar &L_Pelamar, ListLowongan &L_Lowongan, ListLamaran &L_
 
 void menuPelamar(ListPelamar &L_Pelamar, ListLowongan L_Lowongan, ListLamaran &L_Lamaran, adrBST &root) {
     int pilihan = -1;
+    int subPilihan;
     infotypePelamar data;
     adrPelamar P;
     string id;
@@ -52,17 +120,13 @@ void menuPelamar(ListPelamar &L_Pelamar, ListLowongan L_Lowongan, ListLamaran &L
         cout << "\n----------------------------------------------" << endl;
         cout << "                 KELOLA PELAMAR                 " << endl;
         cout << "----------------------------------------------" << endl;
-        cout << "1. Tambah Pelamar di Awal          " << endl;
-        cout << "2. Tambah Pelamar di Akhir         " << endl;
-        cout << "3. Tampilkan Semua Data Pelamar    " << endl;
-        cout << "4. Cari Pelamar (by ID)            " << endl;
-        cout << "5. Hitung Total Pelamar            " << endl;
-        cout << "6. Hapus Pelamar (by ID)           " << endl;
-        cout << "7. Rekomendasi Lowongan            " << endl;
-        cout << "8. Load Dummy Data Pelamar         " << endl;
+        cout << "1. Tambah Pelamar          " << endl;
+        cout << "2. Tampilkan & Cari Pelamar       " << endl;
+        cout << "3. Hapus Pelamar (by ID)   " << endl;
+        cout << "4. Rekomendasi Lowongan           " << endl;
         cout << "0. Kembali ke Menu Utama           " << endl;
         cout << "----------------------------------------------" << endl;
-        cout << "Pilih opsi [0-8]: ";
+        cout << "Pilih opsi [0-4]: ";
         cin >> pilihan;
 
         switch (pilihan) {
@@ -80,91 +144,57 @@ void menuPelamar(ListPelamar &L_Pelamar, ListLowongan L_Lowongan, ListLamaran &L
                     cout << "Pengalaman (tahun)      : ";
                     cin >> data.pengalamanTahun;
 
+                    cout << "Pilih metode penyisipan ([1] Awal List / [2] Akhir List): ";
+                    cin >> subPilihan;
+
                     P = allocatePelamar(data);
-                    insertFirstPelamar(L_Pelamar, P);
-                    cout << "Pelamar berhasil ditambah di awal." << endl;
+                    if (subPilihan == 1) {
+                        insertFirstPelamar(L_Pelamar, P);
+                        cout << "Pelamar berhasil ditambah di awal list." << endl;
+                    } else if (subPilihan == 2) {
+                        insertLastPelamar(L_Pelamar, P);
+                        cout << "Pelamar berhasil ditambah di akhir list." << endl;
+                    } else {
+                        delete P; // Mencegah memory leak jika input sub-pilihan salah
+                        cout << "Metode tidak valid, penambahan dibatalkan." << endl;
+                    }
+
                 }
                 break;
 
             case 2:
-                cout << "ID Pelamar (cth: PLM01) : ";
-                cin >> data.idPelamar;
+               cout << "Pilih mode ([1] Semua Pelamar / [2] Cari by ID): ";
+                cin >> subPilihan;
 
-                if (findPelamar(L_Pelamar, data.idPelamar) != nullptr) {
-                    cout << "ID Pelamar sudah terdaftar!" << endl;
+                if (subPilihan == 1) {
+                    showAllPelamar(L_Pelamar);
+                    cout << "Total pelamar terdaftar: " << countPelamar(L_Pelamar) << " orang." << endl;
+                } else if (subPilihan == 2) {
+                    cout << "Masukkan ID Pelamar yang dicari: ";
+                    cin >> id;
+                    P = findPelamar(L_Pelamar, id);
+
+                    if (P != nullptr) {
+                        showDetailPelamar(P);
+                    } else {
+                        cout << "Pelamar tidak ditemukan." << endl;
+                    }
                 } else {
-                    cout << "Nama (tanpa spasi)      : ";
-                    cin >> data.nama;
-                    cout << "Pendidikan Terakhir     : ";
-                    cin >> data.pendidikanTerakhir;
-                    cout << "Pengalaman (tahun)      : ";
-                    cin >> data.pengalamanTahun;
-
-                    P = allocatePelamar(data);
-                    insertLastPelamar(L_Pelamar, P);
-                    cout << "Pelamar berhasil ditambah di akhir." << endl;
+                    cout << "Mode tampilan tidak valid." << endl;
                 }
                 break;
 
             case 3:
-                showAllPelamar(L_Pelamar);
-                break;
-
-            case 4:
-                cout << "Masukkan ID Pelamar yang dicari: ";
-                cin >> id;
-                P = findPelamar(L_Pelamar, id);
-
-                if (P != nullptr) {
-                    showDetailPelamar(P);
-                } else {
-                    cout << "Pelamar tidak ditemukan." << endl;
-                }
-                break;
-
-            case 5:
-                cout << "Total pelamar terdaftar: " << countPelamar(L_Pelamar) << " orang." << endl;
-                break;
-
-            case 6:
                 cout << "Masukkan ID Pelamar yang dihapus: ";
                 cin >> id;
                 deletePelamar(L_Pelamar, L_Lamaran, root, id);
-                break;
 
-            case 7:
+            case 4:
                 cout << "Masukkan ID Pelamar: ";
                 cin >> id;
                 P = findPelamar(L_Pelamar, id);
                 rekomendasiLowongan(P, L_Lowongan);
-                break;
 
-            case 8:
-                data.idPelamar = "PLM01";
-                data.nama = "Budi_Santoso";
-                data.pendidikanTerakhir = "S1";
-                data.pengalamanTahun = 3;
-                insertLastPelamar(L_Pelamar, allocatePelamar(data));
-
-                data.idPelamar = "PLM02";
-                data.nama = "Sari_Rahmawati";
-                data.pendidikanTerakhir = "S1";
-                data.pengalamanTahun = 1;
-                insertLastPelamar(L_Pelamar, allocatePelamar(data));
-
-                data.idPelamar = "PLM03";
-                data.nama = "Andi_Pratama";
-                data.pendidikanTerakhir = "D3";
-                data.pengalamanTahun = 0;
-                insertLastPelamar(L_Pelamar, allocatePelamar(data));
-
-                data.idPelamar = "PLM04";
-                data.nama = "Dina_Amelia";
-                data.pendidikanTerakhir = "S2";
-                data.pengalamanTahun = 4;
-                insertLastPelamar(L_Pelamar, allocatePelamar(data));
-
-                cout << "4 data dummy pelamar berhasil dimuat!" << endl;
                 break;
 
             case 0:
@@ -179,6 +209,7 @@ void menuPelamar(ListPelamar &L_Pelamar, ListLowongan L_Lowongan, ListLamaran &L
 
 void menuLowongan(ListLowongan &L_Lowongan, ListLamaran &L_Lamaran, adrBST &root) {
     int pilihan = -1;
+    int subPilihan;
     infotypeLowongan data;
     adrLowongan Low;
     string kode;
@@ -187,15 +218,12 @@ void menuLowongan(ListLowongan &L_Lowongan, ListLamaran &L_Lamaran, adrBST &root
         cout << "\n----------------------------------------------" << endl;
         cout << "                KELOLA LOWONGAN               " << endl;
         cout << "----------------------------------------------" << endl;
-        cout << "1. Tambah Lowongan (Insert Last)   " << endl;
-        cout << "2. Tampilkan Semua Data Lowongan   " << endl;
-        cout << "3. Cari Lowongan (by Kode)         " << endl;
-        cout << "4. Hitung Total Lowongan           " << endl;
-        cout << "5. Hapus Lowongan (by Kode)        " << endl;
-        cout << "6. Load Dummy Data Lowongan        " << endl;
+        cout << "1. Tambah Lowongan                 " << endl;
+        cout << "2. Tampilkan & Cari Lowongan       " << endl;
+        cout << "3. Hapus Lowongan (by Kode)        " << endl;
         cout << "0. Kembali ke Menu Utama           " << endl;
         cout << "----------------------------------------------" << endl;
-        cout << "Pilih opsi [0-6]: ";
+        cout << "Pilih opsi [0-3]: ";
         cin >> pilihan;
 
         switch (pilihan) {
@@ -215,61 +243,49 @@ void menuLowongan(ListLowongan &L_Lowongan, ListLamaran &L_Lamaran, adrBST &root
                     cout << "Minimal Pengalaman (tahun) : ";
                     cin >> data.minPengalaman;
 
+                    cout << "Pilih metode penyisipan ([1] Awal List / [2] Akhir List): ";
+                    cin >> subPilihan;
+
                     Low = allocateLowongan(data);
-                    insertLastLowongan(L_Lowongan, Low);
-                    cout << "Lowongan berhasil ditambah di akhir." << endl;
+                    if (subPilihan == 1) {
+                        insertFirstLowongan(L_Lowongan, Low);
+                        cout << "Lowongan berhasil ditambah di awal list." << endl;
+                    } else if (subPilihan == 2) {
+                        insertLastLowongan(L_Lowongan, Low);
+                        cout << "Lowongan berhasil ditambah di akhir list." << endl;
+                    } else {
+                        delete Low;
+                        cout << "Metode tidak valid, penambahan dibatalkan." << endl;
+                    }
                 }
                 break;
 
             case 2:
-                showAllLowongan(L_Lowongan);
-                break;
+                cout << "Pilih mode ([1] Semua Lowongan / [2] Cari by Kode): ";
+                cin >> subPilihan;
 
-            case 3:
-                cout << "Masukkan Kode Lowongan yang dicari: ";
-                cin >> kode;
-                Low = findLowongan(L_Lowongan, kode);
+                if (subPilihan == 1) {
+                    showAllLowongan(L_Lowongan);
+                    cout << "Total lowongan tersedia: " << countLowongan(L_Lowongan) << " posisi." << endl;
+                } else if (subPilihan == 2) {
+                    cout << "Masukkan Kode Lowongan yang dicari: ";
+                    cin >> kode;
+                    Low = findLowongan(L_Lowongan, kode);
 
-                if (Low != nullptr) {
-                    showDetailLowongan(Low);
+                    if (Low != nullptr) {
+                        showDetailLowongan(Low);
+                    } else {
+                        cout << "Lowongan tidak ditemukan." << endl;
+                    }
                 } else {
-                    cout << "Lowongan tidak ditemukan." << endl;
+                    cout << "Mode tampilan tidak valid." << endl;
                 }
                 break;
 
-            case 4:
-                cout << "Total lowongan tersedia: " << countLowongan(L_Lowongan) << " posisi." << endl;
-                break;
-
-            case 5:
-                cout << "Masukkan Kode Lowongan yang dihapus: ";
+            case 3:
+               cout << "Masukkan Kode Lowongan yang dihapus: ";
                 cin >> kode;
                 deleteLowongan(L_Lowongan, L_Lamaran, root, kode);
-                break;
-
-            case 6:
-                data.kodeLowongan = "LOW01";
-                data.posisi = "Backend_Engineer";
-                data.perusahaan = "GoTo";
-                data.kuota = 2;
-                data.minPengalaman = 2;
-                insertLastLowongan(L_Lowongan, allocateLowongan(data));
-
-                data.kodeLowongan = "LOW02";
-                data.posisi = "UI_UX_Designer";
-                data.perusahaan = "Traveloka";
-                data.kuota = 1;
-                data.minPengalaman = 1;
-                insertLastLowongan(L_Lowongan, allocateLowongan(data));
-
-                data.kodeLowongan = "LOW03";
-                data.posisi = "Junior_QA";
-                data.perusahaan = "Shopee";
-                data.kuota = 3;
-                data.minPengalaman = 0;
-                insertLastLowongan(L_Lowongan, allocateLowongan(data));
-
-                cout << "3 data dummy lowongan berhasil dimuat!" << endl;
                 break;
 
             case 0:
@@ -388,7 +404,7 @@ void menuLamaran(ListPelamar L_Pelamar, ListLowongan L_Lowongan, ListLamaran &L_
                     ajukanLamaran(L_Lamaran, findPelamar(L_Pelamar, "PLM02"), findLowongan(L_Lowongan, "LOW02"));
                     ajukanLamaran(L_Lamaran, findPelamar(L_Pelamar, "PLM04"), findLowongan(L_Lowongan, "LOW01"));
                     ajukanLamaran(L_Lamaran, findPelamar(L_Pelamar, "PLM04"), findLowongan(L_Lowongan, "LOW03"));
-                    
+
                     cout << "Dummy lamaran selesai diproses!" << endl;
                 }
                 break;
@@ -542,7 +558,7 @@ void menuSeleksiBST(ListLowongan L_Lowongan, ListLamaran L_Lamaran, adrBST &root
                 } else {
                     cout << "Node dengan skor " << skor << " tidak ditemukan di BST." << endl;
                 }
-                
+
                 break;
             case 4:
                 inOrder(root);
