@@ -66,7 +66,6 @@ void menuUtama(ListPelamar &L_Pelamar, ListLowongan &L_Lowongan, ListLamaran &L_
                     insertLastPelamar(L_Pelamar, allocatePelamar(dataPel));
                 }
 
-                // 2. Load 3 Data Dummy Lowongan (cek duplikat Kode)
                 if (findLowongan(L_Lowongan, "LOW01") == nullptr) {
                     dataLow.kodeLowongan = "LOW01";
                     dataLow.posisi = "Backend_Engineer";
