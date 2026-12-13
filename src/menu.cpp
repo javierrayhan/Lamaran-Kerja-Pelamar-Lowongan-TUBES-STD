@@ -154,15 +154,14 @@ void menuPelamar(ListPelamar &L_Pelamar, ListLowongan L_Lowongan, ListLamaran &L
                         insertLastPelamar(L_Pelamar, P);
                         cout << "Pelamar berhasil ditambah di akhir list." << endl;
                     } else {
-                        delete P; // Mencegah memory leak jika input sub-pilihan salah
+                        delete P;
                         cout << "Metode tidak valid, penambahan dibatalkan." << endl;
                     }
-
                 }
                 break;
 
             case 2:
-               cout << "Pilih mode ([1] Semua Pelamar / [2] Cari by ID): ";
+                cout << "Pilih mode ([1] Semua Pelamar / [2] Cari by ID): ";
                 cin >> subPilihan;
 
                 if (subPilihan == 1) {
@@ -187,13 +186,13 @@ void menuPelamar(ListPelamar &L_Pelamar, ListLowongan L_Lowongan, ListLamaran &L
                 cout << "Masukkan ID Pelamar yang dihapus: ";
                 cin >> id;
                 deletePelamar(L_Pelamar, L_Lamaran, root, id);
+                break;
 
             case 4:
                 cout << "Masukkan ID Pelamar: ";
                 cin >> id;
                 P = findPelamar(L_Pelamar, id);
                 rekomendasiLowongan(P, L_Lowongan);
-
                 break;
 
             case 0:
@@ -282,7 +281,7 @@ void menuLowongan(ListLowongan &L_Lowongan, ListLamaran &L_Lamaran, adrBST &root
                 break;
 
             case 3:
-               cout << "Masukkan Kode Lowongan yang dihapus: ";
+                cout << "Masukkan Kode Lowongan yang dihapus: ";
                 cin >> kode;
                 deleteLowongan(L_Lowongan, L_Lamaran, root, kode);
                 break;
@@ -293,26 +292,6 @@ void menuLowongan(ListLowongan &L_Lowongan, ListLamaran &L_Lamaran, adrBST &root
             default:
                 cout << "Pilihan tidak valid, coba lagi." << endl;
                 break;
-        }
-    }
-}
-
-// I.S. : Program menunggu masukan angka dari keyboard.
-// F.S. : angka berisi bilangan yang diketik user. Jika yang diketik bukan angka, input dibersihkan dan
-//        angka = -1 (dianggap pilihan tidak valid) agar program tidak berputar tanpa henti.
-//        Jika input sudah habis (EOF), angka = 0 sehingga menu berhenti.
-void bacaAngka(int &angka) {
-    bool habis;
-
-    cin >> angka;
-    if (cin.fail()) {
-        habis = cin.eof();
-        cin.clear();
-        cin.ignore(1000, '\n');
-        if (habis) {
-            angka = 0;
-        } else {
-            angka = -1;
         }
     }
 }
@@ -338,7 +317,7 @@ void menuLamaran(ListPelamar L_Pelamar, ListLowongan L_Lowongan, ListLamaran &L_
         cout << "0. Kembali ke Menu Utama           " << endl;
         cout << "----------------------------------------------" << endl;
         cout << "Pilih opsi [0-3]: ";
-        bacaAngka(pilihan);
+        cin >> pilihan;
 
         switch (pilihan) {
             case 1:
@@ -371,7 +350,7 @@ void menuLamaran(ListPelamar L_Pelamar, ListLowongan L_Lowongan, ListLamaran &L_
                 cout << "[2] Daftar Lamaran Pelamar" << endl;
                 cout << "[3] Daftar Pelamar di Lowongan" << endl;
                 cout << "Pilihan [1-3]: ";
-                bacaAngka(mode);
+                cin >> mode;
 
                 if (mode == 1) {
                     cout << "Masukkan ID Pelamar    : ";
@@ -454,7 +433,7 @@ void menuLaporan(ListPelamar L_Pelamar, ListLowongan L_Lowongan, ListLamaran L_L
         cout << "0. Kembali ke Menu Utama                  " << endl;
         cout << "----------------------------------------------" << endl;
         cout << "Pilih opsi [0-4]: ";
-        bacaAngka(pilihan);
+        cin >> pilihan;
 
         switch (pilihan) {
             case 1:
@@ -462,7 +441,7 @@ void menuLaporan(ListPelamar L_Pelamar, ListLowongan L_Lowongan, ListLamaran L_L
                 cout << "[1] Semua Pelamar & Lamarannya" << endl;
                 cout << "[2] Semua Lowongan & Pelamarnya" << endl;
                 cout << "Pilihan [1-2]: ";
-                bacaAngka(mode);
+                cin >> mode;
 
                 if (mode == 1) {
                     showAllPelamarWithLowongan(L_Pelamar, L_Lamaran);
@@ -478,7 +457,7 @@ void menuLaporan(ListPelamar L_Pelamar, ListLowongan L_Lowongan, ListLamaran L_L
                 cout << "[1] Jumlah Lamaran Pelamar" << endl;
                 cout << "[2] Jumlah Pelamar Lowongan" << endl;
                 cout << "Pilihan [1-2]: ";
-                bacaAngka(mode);
+                cin >> mode;
 
                 if (mode == 1) {
                     cout << "Masukkan ID Pelamar: ";
@@ -549,7 +528,7 @@ void menuSeleksiBST(ListLowongan L_Lowongan, ListLamaran L_Lamaran, adrBST &root
         cout << "0. Kembali ke Menu Utama                  " << endl;
         cout << "----------------------------------------------" << endl;
         cout << "Pilih opsi [0-5]: ";
-        bacaAngka(pilihan);
+        cin >> pilihan;
 
         switch (pilihan) {
             case 1:
@@ -558,7 +537,7 @@ void menuSeleksiBST(ListLowongan L_Lowongan, ListLamaran L_Lamaran, adrBST &root
                 cout << "Masukkan Kode Lowongan        : ";
                 cin >> kodeLow;
                 cout << "Masukkan Skor Seleksi (0-100) : ";
-                bacaAngka(skor);
+                cin >> skor;
 
                 R = findLamaran(L_Lamaran, idPel, kodeLow);
                 if (R == nullptr) {
@@ -582,7 +561,7 @@ void menuSeleksiBST(ListLowongan L_Lowongan, ListLamaran L_Lamaran, adrBST &root
 
             case 3:
                 cout << "Masukkan Skor yang dicari: ";
-                bacaAngka(skor);
+                cin >> skor;
                 hasil = searchBST(root, skor);
 
                 if (hasil != nullptr) {
@@ -602,7 +581,7 @@ void menuSeleksiBST(ListLowongan L_Lowongan, ListLamaran L_Lamaran, adrBST &root
                     cout << "[3] Pre-Order" << endl;
                     cout << "[4] Post-Order" << endl;
                     cout << "Pilihan [1-4]: ";
-                    bacaAngka(mode);
+                    cin >> mode;
 
                     if (mode == 1) {
                         inOrder(root);
